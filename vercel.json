@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/about",
+      "statusCode": 301
+    }
+  ]
+}
