@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Timeline from "../../components/ui/Timeline.astro";
+import { PAGES } from "../../config";
+
+if (PAGES.experience.isActive === false) {
+	return Astro.redirect("/404");
+}
+
+const experience = [
+	{
+		role: "Digital Marketing Project Manager",
+		institution: "Top4 Marketing",
+		location: "Surabaya, Indonesia",
+		period: "October 2026 – Present",
+		responsibilities: [
+			"Manage 8 client accounts and handle daily client communication and project requirements.",
+			"Coordinate SEO, social media, and paid advertising projects to ensure timely delivery and quality standards.",
+			"Manage WordPress websites, website maintenance, SEO optimization, and website redesign projects.",
+			"Conduct keyword research, write SEO articles, and manage website content publishing.",
+			"Plan and manage social media content, including content creation and publishing.",
+			"Optimize Google Business Profiles to improve local search visibility.",
+			"Manage email newsletters and campaigns using Mailchimp.",
+			"Implement AEO, GEO, and AI visibility strategies.",
+			"Use AI tools and automation, including Grokbot, Dots, and Claude Projects.",
+		],
+	},
+	{
+		role: "SEO & Content Project Management Intern",
+		institution: "Lyfego – Book Sports Classes in Singapore",
+		location: "Remote",
+		period: "August 2026 – Present",
+		responsibilities: [
+			"Write and optimize SEO-friendly blog articles using keyword research, on-page SEO, GEO, and AEO strategies.",
+			"Conduct SEO audits to identify website improvement opportunities and enhance organic search visibility.",
+			"Help plan blog strategy, content calendars, and content pipelines.",
+		],
+	},
+	{
+		role: "Content Writer Intern",
+		institution: "SATUKANAL – Research Online Media",
+		location: "Malang, Indonesia",
+		period: "February 2025 – August 2025",
+		responsibilities: [
+			"Produce 1–3 SEO-friendly articles daily, from keyword research and optimization to WordPress publishing.",
+			"Work with the editorial team to manage content quality and publishing.",
+			"Plan and design Instagram content for social media platforms.",
+		],
+	},
+	{
+		role: "Videography & Photography Wedding Intern",
+		institution: "R7 Photography Wedding",
+		location: "Lamongan, Indonesia",
+		period: "January 2021 – April 2021",
+		responsibilities: [
+			"Assist in wedding photo and video production, from shooting to post-production.",
+			"Edit videos using Adobe Premiere Pro according to project requirements and deadlines.",
+		],
+	},
+];
+---
+
+<BaseLayout title={PAGES.experience.title}>
+	<header class="page-header">
+		<h1 class="page-title">{PAGES.experience.title}</h1>
+		<p class="page-subtitle">{PAGES.experience.subtitle}</p>
+	</header>
+
+	<div class="container-narrow">
+		<section class="section" aria-label="Professional experience">
+			<Timeline
+				items={experience.map((item) => ({
+					title: item.role,
+					subtitle: item.institution,
+					location: item.location,
+					period: item.period,
+					responsibilities: item.responsibilities,
+				}))}
+			/>
+		</section>
+	</div>
+</BaseLayout>

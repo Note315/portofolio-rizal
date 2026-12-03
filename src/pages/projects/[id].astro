@@ -10,13 +10,15 @@ if (PAGES.projects.isActive === false) {
 export async function getStaticPaths() {
     if (PAGES.projects.isActive === false) return [];
     const projects = await getCollection("projects");
-    return projects.map((project: any) => ({
-        params: { id: project.id },
-        props: { project },
-    }));
+    return projects
+        .filter((project) => project.data.published)
+        .map((project) => ({
+            params: { id: project.id },
+            props: { project },
+        }));
 }
 
 const { id } = Astro.params;
 ---
 
-<BaseDetail collection="projects" id={id} />
+<BaseDetail id={id} />

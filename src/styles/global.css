@@ -11,10 +11,12 @@
 @theme {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
+    --color-heading: var(--heading);
     --color-accent: var(--accent);
     --color-sidebar-bg: var(--sidebar-bg);
     --color-border: var(--border);
     --color-text-muted: var(--text-muted);
+    --color-text-secondary: var(--text-muted);
     --color-surface: var(--surface);
 }
 
@@ -37,6 +39,7 @@ html {
 
 body {
     margin: 0;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -49,51 +52,52 @@ body {
 /* Headings */
 h1,
 .title-xl {
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.2;
-    color: var(--foreground);
+    color: var(--heading);
 }
 
 h2,
 .title-lg {
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     line-height: 1.3;
-    color: var(--foreground);
+    color: var(--heading);
 }
 
 h3,
 .title-md {
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 1.1rem;
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     line-height: 1.4;
-    color: var(--foreground);
+    color: var(--heading);
 }
 
 /* Body Text */
 p,
 .body {
     font-size: 0.95rem;
-    line-height: 1.65;
+    line-height: 1.6;
     color: var(--foreground);
-    opacity: 0.92;
 }
 
 .body-sm {
     font-size: 0.85rem;
     line-height: 1.5;
-    color: var(--foreground);
-    opacity: 0.85;
+    color: var(--text-muted);
 }
 
 .body-xs {
     font-size: 0.75rem;
     line-height: 1.4;
-    color: var(--foreground);
-    opacity: 0.75;
+    color: var(--text-muted);
 }
 
 /* Mono (code, tags) */
@@ -101,7 +105,15 @@ code,
 .mono {
     font-family: "JetBrains Mono", monospace;
     font-size: 0.85rem;
-    font-weight: 500;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.meta-label {
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.8125rem;
+    font-weight: 400;
     line-height: 1.5;
 }
 
@@ -111,7 +123,7 @@ a,
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 4px;
-    font-weight: 600;
+    font-weight: 500;
     transition: color 0.2s ease, opacity 0.2s ease;
 }
 
@@ -232,16 +244,20 @@ a:hover,
 
 /* Card (list items) */
 .card {
-    padding: 1rem 0;
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
 }
 
 .card-title {
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 1.25rem;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.3;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     text-decoration: none;
-    color: var(--foreground);
+    color: var(--heading);
     display: block;
     margin-bottom: 0.5rem;
     transition: color 0.2s ease;
@@ -253,10 +269,10 @@ a:hover,
 }
 
 .card-meta {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--foreground);
-    opacity: 0.75;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--text-muted);
     display: flex;
     gap: 0.75rem;
     align-items: center;
@@ -266,9 +282,8 @@ a:hover,
 
 .card-desc {
     font-size: 0.9rem;
-    color: var(--foreground);
-    opacity: 0.8;
-    line-height: 1.5;
+    color: var(--text-muted);
+    line-height: 1.6;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -277,7 +292,7 @@ a:hover,
 
 .card-link {
     font-size: 0.85rem;
-    font-weight: 700;
+    font-weight: 500;
     color: var(--foreground);
     white-space: nowrap;
     transition: color 0.2s ease;
@@ -293,9 +308,14 @@ a:hover,
 .tag {
     display: inline-flex;
     align-items: center;
-    color: var(--accent);
-    font-size: 0.8rem;
-    font-weight: 700;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.75rem;
+    font-weight: 400;
     line-height: 1;
     text-decoration: none;
     transition: opacity 0.2s ease;
@@ -313,7 +333,7 @@ a:hover,
     align-items: center;
     justify-content: center;
     padding: 0.5rem 1rem;
-    font-weight: 600;
+    font-weight: 500;
     font-size: 0.9rem;
     border: 1px solid var(--border);
     border-radius: 0.25rem;
@@ -324,8 +344,9 @@ a:hover,
 }
 
 .btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+    border-color: var(--heading);
+    background: var(--surface);
+    color: var(--heading);
 }
 
 .btn-sm {
@@ -350,7 +371,6 @@ a:hover,
     background: var(--accent);
     border-color: var(--accent);
     color: var(--background);
-    transform: translateY(-2px);
 }
 
 
@@ -372,7 +392,6 @@ a:hover,
     background: var(--accent);
     border-color: var(--accent);
     color: var(--background);
-    transform: translateY(-2px);
 }
 
 .icon-btn svg {
@@ -386,21 +405,19 @@ a:hover,
 .social-link {
     display: inline-flex;
     padding: 0.25rem;
-    opacity: 0.75;
-    transition: all 0.3s ease;
+    color: var(--text-muted);
+    transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 .social-link:hover {
-    opacity: 1;
     color: var(--accent);
-    transform: rotate(6deg);
 }
 
 .social-link svg {
     width: 28px;
     height: 28px;
     stroke-width: 1.5px;
-    transition: transform 0.2s ease;
+    transition: color 0.2s ease;
 }
 
 .social-link:hover svg {
@@ -442,16 +459,15 @@ a:hover,
 
 .sidebar-name {
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.2;
-    color: var(--foreground);
+    color: var(--heading);
 }
 
 .sidebar-info {
     font-size: 0.85rem;
-    color: var(--foreground);
-    opacity: 0.7;
+    color: var(--text-muted);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -460,9 +476,8 @@ a:hover,
 
 .sidebar-bio {
     font-size: 0.9rem;
-    color: var(--foreground);
-    opacity: 0.8;
-    line-height: 1.5;
+    color: var(--text-muted);
+    line-height: 1.6;
     padding: 0 0.5rem;
 }
 
@@ -495,11 +510,18 @@ a:hover,
 
 .nav-link {
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
     color: var(--foreground);
     position: relative;
     transition: color 0.2s ease;
+}
+
+.nav-title {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--heading);
 }
 
 .nav-link.active {
@@ -515,7 +537,7 @@ a:hover,
     bottom: -0.5rem;
     left: 0;
     width: 0;
-    height: 4px;
+    height: 2px;
     background-color: var(--accent);
     transition: width 0.3s ease;
 }
@@ -552,7 +574,7 @@ a:hover,
     justify-content: space-between;
     align-items: center;
     font-size: 0.85rem;
-    color: var(--foreground);
+    color: var(--text-muted);
 }
 
 
@@ -565,31 +587,36 @@ a:hover,
 }
 
 .page-title {
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.2;
-    color: var(--foreground);
+    color: var(--heading);
     margin: 0;
 }
 
 .page-subtitle {
     font-size: 1rem;
-    color: var(--foreground);
-    opacity: 0.75;
+    color: var(--text-muted);
     margin-top: 0.5rem;
     margin-bottom: 0;
 }
 
 .section {
     margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
 }
 
 .section-title {
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--foreground);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--heading);
     margin-bottom: 1rem;
 }
 
@@ -600,28 +627,32 @@ a:hover,
 
 .prose {
     font-size: 1rem;
-    line-height: 1.7;
+    line-height: 1.6;
     color: var(--foreground);
 }
 
 .prose h1 {
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.2;
     margin: 2rem 0 1rem;
 }
 
 .prose h2 {
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     margin: 1.5rem 0 0.75rem;
 }
 
 .prose h3 {
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 1.1rem;
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     margin: 1.25rem 0 0.5rem;
 }
 
@@ -641,19 +672,18 @@ a:hover,
 
 .prose ul li::marker {
     color: var(--accent);
-    font-weight: 800;
+    font-weight: 400;
 }
 
 .prose ol li::marker {
     color: var(--accent);
-    font-weight: 800;
 }
 
 .prose a {
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 4px;
-    font-weight: 600;
+    font-weight: 500;
     transition: color 0.2s ease;
 }
 
@@ -664,9 +694,9 @@ a:hover,
 .prose code {
     font-family: "JetBrains Mono", monospace;
     font-size: 0.85em;
-    font-weight: 500;
+    font-weight: 400;
     background: var(--surface);
-    color: var(--accent);
+    color: var(--heading);
     padding: 0.15rem 0.3rem;
     border-radius: 0.2rem;
 }
@@ -694,10 +724,10 @@ a:hover,
 }
 
 .prose blockquote {
-    border-left: 4px solid var(--accent);
+    border-left: 2px solid var(--accent);
     padding-left: 1rem;
     margin: 1rem 0;
-    opacity: 0.85;
+    color: var(--text-muted);
     font-style: italic;
 }
 
@@ -715,15 +745,14 @@ a:hover,
 /* Back Link */
 .back-link {
     font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--foreground);
-    opacity: 0.7;
+    font-weight: 500;
+    color: var(--text-muted);
     text-decoration: none;
-    transition: opacity 0.2s ease;
+    transition: color 0.2s ease;
 }
 
 .back-link:hover {
-    opacity: 1;
+    color: var(--heading);
 }
 
 /* Item List */
@@ -745,7 +774,7 @@ a:hover,
 
 .pagination-link {
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--foreground);
     text-decoration: none;
     transition: color 0.2s ease;
@@ -757,21 +786,19 @@ a:hover,
 
 .pagination-inactive {
     font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--foreground);
-    opacity: 0.4;
+    font-weight: 500;
+    color: var(--text-muted);
 }
 
 .pagination-info {
     font-size: 0.85rem;
-    color: var(--foreground);
-    opacity: 0.6;
+    color: var(--text-muted);
 }
 
 /* Divider */
 .divider {
     border: none;
-    border-top: 1px dashed var(--border);
+    border-top: 1px solid var(--border);
 }
 
 .divider-solid {
@@ -815,7 +842,7 @@ a:hover,
    =========================================== */
 
 *:focus-visible {
-    outline: 2px dashed var(--accent);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
 
@@ -944,6 +971,17 @@ a:hover,
 
     .main-body {
         padding: 0.75rem 1rem;
+    }
+
+    .section,
+    .card {
+        padding: 1rem;
+    }
+
+    .entry-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.25rem;
     }
 
     .nav-links {

@@ -2,42 +2,41 @@ import type { SocialLink } from "../types";
 
 export const SOCIALS: SocialLink[] = [
     {
-        name: "Github",
-        href: "https://github.com/shannon",
-        linkTitle: `Follow Claude Shannon on Github`,
-        isActive: true,
-    },
-    {
-        name: "Mail",
-        href: "mailto:shannon@bell-labs.com",
-        linkTitle: `Send an email to Claude`,
-        isActive: true,
-    },
-    {
-        name: "Google Scholar",
-        href: "https://scholar.google.com/citations?user=shannon",
-        linkTitle: `Claude Shannon on Google Scholar`,
-        isActive: true,
-    },
-    {
-        name: "ORCID",
-        href: "https://orcid.org/0000-0002-1825-0097",
-        linkTitle: `Claude Shannon on ORCID`,
-        isActive: true,
-    },
-    {
         name: "LinkedIn",
-        href: "https://www.linkedin.com/in/claude-shannon-123456789/",
-        linkTitle: `Claude Shannon on LinkedIn`,
-        isActive: true, // Assuming Claude doesn't have a LinkedIn profile
+        href: "https://www.linkedin.com/in/miftakhulrizal15",
+        linkTitle: "Connect with Miftakhul Rizal Muharomi on LinkedIn",
+        isActive: true,
     },
+    {
+        name: "Instagram",
+        href: "https://www.instagram.com/rizall_315/",
+        linkTitle: "Follow Miftakhul Rizal Muharomi on Instagram",
+        isActive: true,
+    },
+    {
+        name: "WhatsApp",
+        href: "https://wa.me/6285730186747",
+        linkTitle: "Contact Miftakhul Rizal Muharomi on WhatsApp",
+        isActive: true,
+    },
+    {
+    name: "Github",
+    href: "https://github.com/Note315",
+    linkTitle: "Visit Miftakhul Rizal Muharomi on GitHub",
+    isActive: true,
+},
+{
+    name: "Mail",
+    href: "mailto:miftakhulrizal15@gmail.com",
+    linkTitle: "Email Miftakhul Rizal Muharomi",
+    isActive: true,
+},
 ];
 
 export const SOCIAL_ICONS: Record<string, string> = {
     Github: "Github",
     Mail: "Mail",
-    Linkedin: "LinkedIn",
-    "Google Scholar": "GoogleScholar",
-    ORCID: "ORCID",
-    RSS: "RSS",
+    LinkedIn: "LinkedIn",
+    Instagram: "Instagram",
+    WhatsApp: "WhatsApp",
 };

@@ -3,7 +3,10 @@ export interface TimelineItemData {
     title: string;
     period: string;
     subtitle: string;
+    location?: string;
     description?: string;
+    responsibilities?: string[];
+    gpa?: string;
     thesis?: string;
 }
 
@@ -27,20 +30,33 @@ const { items } = Astro.props;
                         <h3 class="title-md transition-colors duration-200">
                             {item.title}
                         </h3>
-                        <span class="body-sm font-semibold opacity-75 whitespace-nowrap">
+                        <span class="meta-label whitespace-nowrap">
                             {item.period}
                         </span>
                     </div>
-                    <div class="body font-semibold opacity-90">
+                    <div class="body font-medium">
                         {item.subtitle}
                     </div>
+                    {item.location && (
+                        <div class="meta-label mt-1">{item.location}</div>
+                    )}
                     {item.description && (
                         <div class="body mt-2">
                             {item.description}
                         </div>
                     )}
+                    {item.responsibilities && item.responsibilities.length > 0 && (
+                        <ul class="mt-2">
+                            {item.responsibilities.map((responsibility) => (
+                                <li>{responsibility}</li>
+                            ))}
+                        </ul>
+                    )}
+                    {item.gpa && (
+                        <div class="meta-label mt-2">GPA: {item.gpa}</div>
+                    )}
                     {item.thesis && (
-                        <div class="body italic mt-2 opacity-80">
+                        <div class="body italic mt-2">
                             Thesis: {item.thesis}
                         </div>
                     )}

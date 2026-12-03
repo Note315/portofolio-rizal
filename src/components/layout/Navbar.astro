@@ -2,28 +2,37 @@
 import { NAV_LINKS, PAGES } from "../../config";
 
 const currentPath = Astro.url.pathname;
+const currentHash = Astro.url.hash;
 ---
 
 <nav class="navbar">
     <ul class="nav-links">
         {
             NAV_LINKS.filter((link) => {
-                const isHome = link.href === "/";
-                const pageKey = isHome
-                    ? "home"
-                    : link.href.split("/").filter(Boolean)[0];
-                const pageConfig = (PAGES as any)[pageKey];
-                return link.isActive !== false && pageConfig?.active !== false;
+                const route = link.href.split("#")[0];
+                const pageKey =
+                    route === "/" ? "home" : route.split("/").filter(Boolean)[0];
+                const pageConfig = PAGES[pageKey];
+                return link.isActive !== false && pageConfig?.isActive !== false;
             }).map((link) => (
                 <li>
                     <a
                         href={link.href}
                         class={`nav-link ${
-                            currentPath === link.href ||
-                            (link.href !== "/" &&
-                                currentPath.startsWith(link.href))
-                                ? "active"
-                                : "inactive"
+                            (() => {
+                                const [route, hash] = link.href.split("#");
+                                const routeMatches =
+                                    route === "/"
+                                        ? currentPath === "/"
+                                        : currentPath === route ||
+                                          currentPath.startsWith(`${route}/`);
+                                const hashMatches = hash
+                                    ? currentHash === `#${hash}`
+                                    : !currentHash;
+                                return routeMatches && hashMatches
+                                    ? "active"
+                                    : "inactive";
+                            })()
                         }`}
                     >
                         {link.label}
@@ -34,3 +43,26 @@ const currentPath = Astro.url.pathname;
         }
     </ul>
 </nav>
+
+<script>
+    const updateActiveNavLink = () => {
+        document.querySelectorAll<HTMLAnchorElement>(".nav-link").forEach((link) => {
+            const linkUrl = new URL(link.href);
+            const routeMatches =
+                linkUrl.pathname === "/"
+                    ? window.location.pathname === "/"
+                    : window.location.pathname === linkUrl.pathname ||
+                      window.location.pathname.startsWith(`${linkUrl.pathname}/`);
+            const hashMatches = linkUrl.hash
+                ? window.location.hash === linkUrl.hash
+                : !window.location.hash;
+            const isActive = routeMatches && hashMatches;
+            link.classList.toggle("active", isActive);
+            link.classList.toggle("inactive", !isActive);
+        });
+    };
+
+    document.addEventListener("astro:page-load", updateActiveNavLink);
+    window.addEventListener("hashchange", updateActiveNavLink);
+    updateActiveNavLink();
+</script>

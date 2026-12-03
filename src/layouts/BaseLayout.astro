@@ -5,11 +5,7 @@ import LeftSidebar from "../components/layout/LeftSidebar.astro";
 import RightMain from "../components/layout/RightMain.astro";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
-import "@fontsource/inter/600.css";
-import "@fontsource/inter/700.css";
-import "@fontsource/inter/800.css";
 import "@fontsource/jetbrains-mono/400.css";
-import "@fontsource/jetbrains-mono/500.css";
 import "katex/dist/katex.min.css";
 import "../styles/global.css";
 
@@ -35,14 +31,18 @@ const {
     robots = "index, follow"
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || SITE.website);
+const siteURL = SITE.website || Astro.site?.href;
+const canonicalURL = siteURL
+    ? new URL(Astro.url.pathname, siteURL)
+    : Astro.url;
+const ogImageURL = new URL(ogImage, canonicalURL).href;
 
 const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: SITE.author,
-    url: SITE.website,
-    jobTitle: "Professor",
+    url: siteURL || undefined,
+    jobTitle: "Digital Marketing Project Manager",
     description: SITE.desc,
 };
 ---
@@ -52,8 +52,13 @@ const jsonLd = {
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+            rel="stylesheet"
+        />
         <link rel="icon" type="image/svg+xml" href={SITE.favicon} />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
         <meta name="generator" content={Astro.generator} />
 
         <!-- Robots / Indexing -->
@@ -81,6 +86,7 @@ const jsonLd = {
                 --background: var(--lightBg);
                 --foreground: var(--lightFg);
                 --accent: var(--lightAccent);
+                --heading: var(--lightAccent);
                 --text-muted: var(--lightMuted);
                 --border: var(--lightBorder);
                 --surface: var(--lightSurface);
@@ -91,6 +97,7 @@ const jsonLd = {
                 --background: var(--darkBg);
                 --foreground: var(--darkFg);
                 --accent: var(--darkAccent);
+                --heading: var(--darkAccent);
                 --text-muted: var(--darkMuted);
                 --border: var(--darkBorder);
                 --surface: var(--darkSurface);
@@ -108,17 +115,17 @@ const jsonLd = {
 
         <!-- Open Graph / Facebook -->
         <meta property="og:type" content={ogType} />
-        <meta property="og:url" content={Astro.url} />
+        <meta property="og:url" content={canonicalURL} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:image" content={new URL(ogImage, Astro.url)} />
+        <meta property="og:image" content={ogImageURL} />
 
         <!-- Twitter -->
         <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content={Astro.url} />
+        <meta property="twitter:url" content={canonicalURL} />
         <meta property="twitter:title" content={title} />
         <meta property="twitter:description" content={description} />
-        <meta property="twitter:image" content={new URL(ogImage, Astro.url)} />
+        <meta property="twitter:image" content={ogImageURL} />
 
         <!-- Structured Data (JSON-LD) -->
         <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -172,6 +179,18 @@ const jsonLd = {
             )
         }
         <script is:inline>
+            function updateThemeToggleLabel() {
+                const toggle = document.getElementById("theme-toggle");
+                if (!toggle) return;
+
+                const current =
+                    document.documentElement.getAttribute("data-theme");
+                const target = current === "dark" ? "light" : "dark";
+                const label = `Switch to ${target} mode`;
+                toggle.setAttribute("aria-label", label);
+                toggle.setAttribute("title", label);
+            }
+
             function setTheme() {
                 const theme = (() => {
                     if (
@@ -191,14 +210,18 @@ const jsonLd = {
 
                 document.documentElement.setAttribute("data-theme", theme);
                 localStorage.setItem("theme", theme);
+                updateThemeToggleLabel();
             }
 
             setTheme();
             document.addEventListener("astro:after-swap", setTheme);
+            document.addEventListener("DOMContentLoaded", updateThemeToggleLabel, {
+                once: true,
+            });
 
             function initToggle() {
                 const toggle = document.getElementById("theme-toggle");
-                if (toggle) {
+                if (toggle && !toggle.dataset.themeToggleInitialized) {
                     toggle.addEventListener("click", () => {
                         const current =
                             document.documentElement.getAttribute("data-theme");
@@ -208,8 +231,11 @@ const jsonLd = {
                             next,
                         );
                         localStorage.setItem("theme", next);
+                        updateThemeToggleLabel();
                     });
+                    toggle.dataset.themeToggleInitialized = "true";
                 }
+                updateThemeToggleLabel();
             }
 
             document.addEventListener("astro:page-load", initToggle);
@@ -219,7 +245,7 @@ const jsonLd = {
         class="bg-background text-foreground transition-colors duration-300 min-h-screen"
     >
         <div class="flex max-lg:flex-col mx-auto max-w-6xl w-full min-h-screen">
-            <LeftSidebar />
+            <LeftSidebar showThemeToggle={THEME_CONFIG.lightAndDark} />
             <RightMain>
                 <slot />
             </RightMain>

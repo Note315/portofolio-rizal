@@ -1,12 +1,11 @@
-import type { SiteConfig, ThemeConfig, SettingsConfig, UmamiAnalyticsConfig, AnalyticsConfig } from "../types";
+import type { SiteConfig, ThemeConfig, UmamiAnalyticsConfig, AnalyticsConfig } from "../types";
 
 export const SITE: SiteConfig = {
-    website: "https://shannon.github.io/academic-portfolio-astro/",
-    author: "Claude Shannon",
-    desc: "Personal academic portfolio and blog of Claude Shannon, Father of Information Theory.",
-    title: "Claude Shannon",
-    ogImage: "shannon.webp",
-    postPerPage: 5,
+    website: "http://localhost:4321",
+    author: "Miftakhul Rizal Muharomi",
+    desc: "Miftakhul Rizal Muharomi is a Digital Marketing Project Manager at Top4 Marketing, coordinating eight client accounts across SEO, paid advertising, content, and website projects.",
+    title: "Miftakhul Rizal Muharomi | Digital Marketing Project Manager",
+    ogImage: "/favicon.svg",
     favicon: "/favicon.svg",
     lang: "en",
 };
@@ -15,12 +14,6 @@ export const THEME_CONFIG: ThemeConfig = {
     lightAndDark: true,
     themeLight: "light_default",
     themeDark: "dark_notepad",
-};
-
-export const SETTINGS: SettingsConfig = {
-    showTagsInNavbar: true,
-    showRSSInFooter: true,
-    addDevToolsInProduction: true,
 };
 
 const umami: UmamiAnalyticsConfig = {

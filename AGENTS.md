@@ -10,9 +10,9 @@
 
 ## Architecture
 - **Barrel files:** `src/config/index.ts`, `src/types/index.ts`
-- **Content:** `src/content/` - Add `.md` files to subdirectories (posts/, publications/, projects/, talks/, teaching/)
-- **Config:** `src/config/` - site.ts (SITE, THEME_CONFIG, SETTINGS, ANALYTICS), pages.ts (PAGES), navigation.ts (NAV_LINKS), social.ts (SOCIALS), themes.ts
-- **Types:** `src/types/` - content.ts (Bio, CVItem, etc.), display.ts (ListingItem, DetailItem), config.ts, themes.ts
+- **Content:** `src/content/` - bio.md and project case studies in projects/
+- **Config:** `src/config/` - site.ts (SITE, THEME_CONFIG, ANALYTICS), pages.ts (PAGES), navigation.ts (NAV_LINKS), social.ts (SOCIALS), themes.ts
+- **Types:** `src/types/` - content.ts (Bio, Project), config.ts, themes.ts
 - **Styles:** `src/styles/global.css` - Theme colors, base styles
 - **Assets:** `src/assets/icons.ts` - Icon definitions
 

@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { PAGES } from "../../config";
+
+if (PAGES.skills.isActive === false) {
+    return Astro.redirect("/404");
+}
+
+const skills = [
+    { category: "SEO & Search Optimization", tools: ["Google Search Console", "SEMrush", "Ahrefs", "Google Business Profile"] },
+    { category: "Paid Advertising", tools: ["Google Ads", "Meta Ads", "TikTok Ads"] },
+    { category: "Content Marketing", tools: ["Canva", "Adobe Premiere Pro", "CapCut"] },
+    { category: "Social Media Marketing", tools: ["Instagram"] },
+    { category: "Analytics & Reporting", tools: ["Google Analytics 4", "Google Looker Studio", "Microsoft Excel"] },
+    { category: "Website Management", tools: ["WordPress"] },
+    { category: "Project Management", tools: ["Asana"] },
+    { category: "AI Tools & Automation", tools: ["Grokbot", "Dots", "Claude Projects"] },
+    { category: "Email Marketing & CRM", tools: ["Mailchimp", "HubSpot"] },
+];
+---
+
+<BaseLayout title={PAGES.skills.title}>
+    <header class="page-header">
+        <h1 class="page-title">{PAGES.skills.title}</h1>
+        <p class="page-subtitle">{PAGES.skills.subtitle}</p>
+    </header>
+    <div class="container-narrow grid grid-cols-1 md:grid-cols-2 gap-4">
+        {skills.map((skill) => (
+            <section class="card border border-border rounded-md p-4">
+                <h2 class="title-md mb-2">{skill.category}</h2>
+                <p class="body-sm">{skill.tools.join(", ")}</p>
+            </section>
+        ))}
+    </div>
+</BaseLayout>
