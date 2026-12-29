@@ -13,7 +13,7 @@ export const PAGES: PagesConfig = {
     },
     projects: {
         title: "Projects",
-        subtitle: "Verified digital marketing case studies will be added when available.",
+        subtitle: "Selected websites I've designed and built.",
         isActive: true,
     },
     skills: {

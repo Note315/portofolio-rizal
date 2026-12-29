@@ -3,7 +3,7 @@ import { getEntry, render } from "astro:content";
 import BaseLayout from "./BaseLayout.astro";
 import BackLink from "../components/ui/BackLink.astro";
 import Tag from "../components/ui/Tag.astro";
-import { SITE } from "../config";
+import { SITE, SOCIALS } from "../config";
 
 interface Props {
     id: string;
@@ -16,6 +16,7 @@ if (!entry) return Astro.redirect("/404");
 
 const { Content } = await render(entry);
 const { title, description, external_url, image, tags } = entry.data;
+const contactEmail = SOCIALS.find((social) => social.name === "Mail")?.href.replace(/^mailto:/, "");
 ---
 
 <BaseLayout
@@ -24,16 +25,20 @@ const { title, description, external_url, image, tags } = entry.data;
     ogImage={image || SITE.ogImage}
     ogType="article"
 >
-    <div class="flex justify-between items-center mb-4">
+    <div class="mb-4">
         <BackLink href="/projects" label="projects" />
-        {external_url && (
-            <a href={external_url} target="_blank" rel="noopener noreferrer" class="link">
-                View external
-            </a>
-        )}
     </div>
 
     <article>
+        {image && (
+            <img
+                src={image}
+                alt={`Preview of ${title}`}
+                width={1200}
+                height={675}
+                class="project-hero"
+            />
+        )}
         <h1 class="page-title mb-4">{title}</h1>
 
         {tags && tags.length > 0 && (
@@ -49,6 +54,30 @@ const { title, description, external_url, image, tags } = entry.data;
         </div>
 
         <slot name="share" />
+
+        <div class="detail-cta">
+            <h2 class="section-title">See it live</h2>
+            <div class="card-actions">
+                {external_url && (
+                    <a
+                        href={external_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn"
+                    >
+                        Visit website ↗
+                    </a>
+                )}
+                <a href="/projects" class="back-link">Back to all projects</a>
+            </div>
+            {contactEmail && (
+                <p class="body-sm mt-4">
+                    Have something similar in mind?{" "}
+                    <a href={`mailto:${contactEmail}`} class="link">Get in touch →</a>
+                </p>
+            )}
+        </div>
+
         <slot name="footer" />
     </article>
 </BaseLayout>

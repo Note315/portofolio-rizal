@@ -1,7 +1,24 @@
 
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ui/ProjectCard.astro";
 import { PAGES } from "../../config";
+
+const featuredProjects = (await getCollection("projects"))
+    .filter((project) => project.data.published)
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .slice(0, 2);
+
+const certifications = [
+    "Google Analytics Certification (Google Skillshop)",
+    "Google Ads Apps Certification (Google Skillshop)",
+    "Certified in Ahrefs' Marketing Platform (Ahrefs)",
+    "Customer Understanding and Digital Marketing Channels (Unilever)",
+    "Fundamentals of Digital Marketing (Google Digital Garage)",
+    "Get Found Online: Local SEO for Service-area Businesses (BrightLocal Academy)",
+    "B2 Level (EF SET English Certificate)",
+];
 ---
 
 <BaseLayout title={PAGES.about.title}>
@@ -9,40 +26,74 @@ import { PAGES } from "../../config";
 		<section id="about" class="section">
 			<div class="prose">
 				<p>
-					I'm Rizal, a Digital Marketing Project Manager at Top4 Marketing.
-					I manage 8 client accounts and coordinate digital marketing projects
-					for international clients, primarily based in Australia.
+					I'm Rizal, a Digital Marketing Project Manager based in Lamongan, East Java, Indonesia.
+					I've managed 8 client accounts across diverse industries in an agency environment,
+					working with both local and international clients.
 				</p>
 
 				<p>
-					My work spans SEO, Local SEO, GEO, AEO, PPC, content marketing,
-					social media management, and WordPress website management.
-					I also handle keyword research, SEO content writing, Google Business
-					Profile optimization, email marketing, and paid campaigns across
-					Google Ads, Meta Ads, and TikTok Ads.
+					My work spans multi-channel strategy and hands-on execution: SEO, Local SEO, GEO, AEO,
+					AI visibility, PPC, social media, content marketing, email marketing, and WordPress website
+					management. The results I focus on are measurable — growing a client's Google Search Console
+					impressions from 46,000 to 76,000 (+65%) and clicks from 84 to 160 (+90%) in three months,
+					reaching #1 in Google Overview and AI results; increasing Google Ads leads from 80 to 160
+					(+106%) on an AUD 1,000 monthly budget; and improving a client's Google PageSpeed Insights
+					desktop score from 45 to 98 in December 2026.
 				</p>
 
 				<p>
-					Before joining Top4 Marketing, I gained experience in SEO content
-					writing at SATUKANAL, SEO and content project management at Lyfego,
-					and photography and videography at R7 Photography. These roles
-					have helped me build a versatile skill set across content,
-					creative production, technical SEO, and project management.
+					Before Top4 Marketing, I worked as a freelance SEO Specialist for Lyfego, a Singapore-based
+					sports and fitness booking platform, and wrote and published 1–3 SEO-optimized articles daily
+					at SATUKANAL. Earlier, I captured and edited wedding photo and video content at R7 Photography.
 				</p>
 
 				<p>
-					I hold a degree in English Literature, which has shaped my
-					communication, research, and writing skills. I combine this
-					background with data, analytics, and AI-powered tools to improve
-					digital visibility and support business growth.
+					I hold a Bachelor of Arts in English Literature from University Trunojoyo Madura
+					(2022–2026, GPA 3.53/4), which shaped my research, writing, and communication skills.
+					I combine that foundation with data, analytics, and AI tools — including AI agents with
+					reusable skills and memory — to support research, coding, and content creation while
+					maintaining content quality.
 				</p>
 
 				<p>
-					I'm continuously learning and exploring new approaches in digital
-					marketing, particularly in search optimization, paid advertising,
-					and AI-driven marketing.
+					I'm continuously learning across search optimization, paid advertising, and AI-driven marketing,
+					and I use vibecoding, graphic design, and video editing to support marketing activities and
+					business growth.
 				</p>
 			</div>
 		</section>
+
+		<section id="certifications" class="section" aria-labelledby="certifications-heading">
+			<h2 id="certifications-heading" class="section-title">Certifications</h2>
+			<div class="prose">
+				<ul>
+					{certifications.map((certification) => <li>{certification}</li>)}
+				</ul>
+			</div>
+		</section>
+
+		<section id="education" class="section" aria-labelledby="education-heading">
+			<h2 id="education-heading" class="section-title">Education</h2>
+			<div class="prose">
+				<p>
+					<strong>University Trunojoyo Madura</strong> (2022–2026)<br />
+					Bachelor of Arts in English Literature · GPA 3.53/4
+				</p>
+			</div>
+		</section>
+
+		{featuredProjects.length > 0 && (
+			<section class="section" aria-labelledby="selected-work-heading">
+				<h2 id="selected-work-heading" class="section-title">Selected work</h2>
+				<div class="project-grid">
+					{featuredProjects.map((project) => (
+						<ProjectCard project={project} />
+					))}
+				</div>
+				<p class="mt-4">
+					<a href="/projects" class="link">Explore all projects →</a>
+				</p>
+			</section>
+		)}
 	</div>
 </BaseLayout>

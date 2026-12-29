@@ -3,7 +3,7 @@ import type { SiteConfig, ThemeConfig, UmamiAnalyticsConfig, AnalyticsConfig } f
 export const SITE: SiteConfig = {
     website: "http://localhost:4321",
     author: "Miftakhul Rizal Muharomi",
-    desc: "Miftakhul Rizal Muharomi is a Digital Marketing Project Manager at Top4 Marketing, coordinating eight client accounts across SEO, paid advertising, content, and website projects.",
+    desc: "Digital Marketing Project Manager with experience managing 8 client accounts across SEO, PPC, social media, content, and website management, including AEO, GEO, and AI visibility.",
     title: "Miftakhul Rizal Muharomi | Digital Marketing Project Manager",
     ogImage: "/favicon.svg",
     favicon: "/favicon.svg",

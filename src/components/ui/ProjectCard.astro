@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+    project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { title, description, tags, image, external_url } = project.data;
+const projectHref = `/projects/${project.id}`;
+---
+
+<article class="card project-card">
+    {
+        image && (
+            <img
+                src={image}
+                alt={`Preview of ${title}`}
+                width={1200}
+                height={675}
+                class="card-image"
+                loading="lazy"
+            />
+        )
+    }
+    <h2 class="title-md mb-2">
+        <a href={projectHref} class="project-title-link">{title}</a>
+    </h2>
+    {description && <p class="card-desc">{description}</p>}
+    {
+        tags && tags.length > 0 && (
+            <div class="flex gap-1 flex-wrap items-center mt-2">
+                {tags.map((tag) => (
+                    <span class="tag">{tag}</span>
+                ))}
+            </div>
+        )
+    }
+    <div class="card-actions">
+        <a href={projectHref} class="btn btn-sm">Read project</a>
+        {external_url && (
+            <a
+                href={external_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="card-link"
+            >
+                Visit live site ↗
+            </a>
+        )}
+    </div>
+</article>

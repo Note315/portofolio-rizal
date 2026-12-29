@@ -295,6 +295,7 @@ a:hover,
     font-weight: 500;
     color: var(--foreground);
     white-space: nowrap;
+    text-decoration: none;
     transition: color 0.2s ease;
 }
 
@@ -918,6 +919,65 @@ a:hover,
     border: none;
 }
 
+
+/* ===========================================
+   PROJECT CARDS & DETAIL CTA
+   =========================================== */
+
+.project-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-image,
+.project-hero {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+.project-hero {
+    margin-bottom: 1.5rem;
+}
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.project-title-link,
+.project-title-link:hover {
+    text-decoration: none;
+}
+
+.project-title-link:hover {
+    color: var(--accent);
+}
+
+.detail-cta {
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    background: var(--surface);
+}
+
+.detail-cta .section-title {
+    margin-bottom: 0.75rem;
+}
 
 /* ===========================================
    RESPONSIVE

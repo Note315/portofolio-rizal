@@ -1,10 +1,16 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ui/ProjectCard.astro";
 import { PAGES } from "../../config";
 
 if (PAGES.projects.isActive === false) {
     return Astro.redirect("/404");
 }
+
+const projects = (await getCollection("projects"))
+    .filter((project) => project.data.published)
+    .sort((a, b) => a.id.localeCompare(b.id));
 ---
 
 <BaseLayout title={PAGES.projects.title}>
@@ -12,8 +18,9 @@ if (PAGES.projects.isActive === false) {
         <h1 class="page-title">{PAGES.projects.title}</h1>
         <p class="page-subtitle">{PAGES.projects.subtitle}</p>
     </header>
-    <section class="container-narrow prose">
-        <p>No verified digital marketing case studies are published yet.</p>
-        <p>Project details will be added when they are ready to share.</p>
-    </section>
+    <div class="container-narrow">
+        <div class="project-grid">
+            {projects.map((project) => <ProjectCard project={project} />)}
+        </div>
+    </div>
 </BaseLayout>
