@@ -1,3 +1,9 @@
 ---
-return Astro.redirect("/about", 301);
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AboutContent from "../components/ui/AboutContent.astro";
+import { PAGES } from "../config";
 ---
+
+<BaseLayout title={PAGES.about.title}>
+    <AboutContent />
+</BaseLayout>

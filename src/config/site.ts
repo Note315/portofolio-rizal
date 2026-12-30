@@ -1,7 +1,7 @@
 import type { SiteConfig, ThemeConfig, UmamiAnalyticsConfig, AnalyticsConfig } from "../types";
 
 export const SITE: SiteConfig = {
-    website: "http://localhost:4321",
+    website: "https://portofoliorizall.vercel.app",
     author: "Miftakhul Rizal Muharomi",
     desc: "Digital Marketing Project Manager with experience managing 8 client accounts across SEO, PPC, social media, content, and website management, including AEO, GEO, and AI visibility.",
     title: "Miftakhul Rizal Muharomi | Digital Marketing Project Manager",

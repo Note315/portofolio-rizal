@@ -11,7 +11,7 @@ const currentHash = Astro.url.hash;
             NAV_LINKS.filter((link) => {
                 const route = link.href.split("#")[0];
                 const pageKey =
-                    route === "/" ? "home" : route.split("/").filter(Boolean)[0];
+                    route === "/" ? "about" : route.split("/").filter(Boolean)[0];
                 const pageConfig = PAGES[pageKey];
                 return link.isActive !== false && pageConfig?.isActive !== false;
             }).map((link) => (
